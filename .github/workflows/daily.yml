@@ -1,0 +1,25 @@
+name: 每日自動抓取
+ 
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 台灣時間每天早上 09:00
+  workflow_dispatch:       # 可手動觸發測試
+ 
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+ 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+ 
+      - name: 安裝套件
+        run: pip install requests beautifulsoup4
+ 
+      - name: 執行爬蟲
+        env:
+          APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
+        run: python scrape.py
+ 
